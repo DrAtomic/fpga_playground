@@ -1,0 +1,5 @@
+scripts/tools/
+.envrc
+*.json
+*.asc
+*.bin
