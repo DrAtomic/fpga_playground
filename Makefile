@@ -6,6 +6,7 @@ PACKAGE = vq100
 
 SRCS = 	Count_And_Pulse.vhd \
 	Debounce_Filter.vhd \
+	Decimal_Counter.vhd \
 	Binary_to_7Segment.vhd \
 	fpga_playground.vhd
 

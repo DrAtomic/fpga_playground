@@ -31,6 +31,7 @@ architecture RTL of fpga_playground is
 
   constant CLOCK_FREQ : integer := 25_000_000;
   constant DEBOUNCE_LIMIT : integer := CLOCK_FREQ / 100;
+  constant ONES_LIMIT : integer := 10;
   constant TENS_LIMIT : integer := 6;
 
   signal w_Switch_1 : std_logic;
@@ -40,8 +41,10 @@ architecture RTL of fpga_playground is
   signal w_Tick : std_logic;
   signal w_Segment2_A, w_Segment2_B, w_Segment2_C, w_Segment2_D, w_Segment2_E, w_Segment2_F, w_Segment2_G : std_logic;
   signal w_Segment1_A, w_Segment1_B, w_Segment1_C, w_Segment1_D, w_Segment1_E, w_Segment1_F, w_Segment1_G : std_logic;
-  signal r_Counter_ones : integer range 0 to 9 := 0;
-  signal r_Counter_tens : integer range 0 to TENS_LIMIT := 0;
+
+  signal w_Counter_Ones : std_logic_vector(3 downto 0);
+  signal w_Counter_Tens : std_logic_vector(3 downto 0);
+  signal w_Ones_Rollover : std_logic;
 
 begin
 
@@ -80,30 +83,33 @@ begin
       o_Pulse => w_Tick,
       i_Clk => i_Clk);
 
-  process (i_Clk) is
-  begin
-    if rising_edge(i_Clk) then
-      if w_Reset = '1' then
-        r_Counter_ones <= 0;
-        r_Counter_tens <= 0;
-      elsif r_Start = '1' and w_Tick = '1' then
-        if r_Counter_ones = 9 then
-          r_Counter_ones <= 0;
-          if r_Counter_tens = TENS_LIMIT - 1 then
-            r_Counter_tens <= 0;
-          else
-            r_Counter_tens <= r_Counter_tens + 1;
-          end if;
-        else
-          r_Counter_ones <= r_Counter_ones + 1;
-        end if;
-      end if;
-    end if;
-  end process;
+  Decimal_Counter_Ones : entity work.Decimal_Counter
+    generic map (
+      COUNT_LIMIT => ONES_LIMIT)
+    port map (
+      i_Reset => w_Reset,
+      i_Enable => r_Start,
+      i_Event => w_Tick,
+
+      o_Counter => w_Counter_Ones,
+      o_Rollover => w_Ones_Rollover,
+      i_Clk => i_Clk);
+
+    Decimal_Counter_Tens : entity work.Decimal_Counter
+    generic map (
+      COUNT_LIMIT => TENS_LIMIT)
+    port map (
+      i_Reset => w_Reset,
+      i_Enable => r_Start,
+      i_Event => w_Ones_Rollover,
+
+      o_Counter => w_Counter_Tens,
+      o_Rollover => open,
+      i_Clk => i_Clk);
 
   OnesPlace : entity work.Binary_To_7Segment
     port map (
-      i_Binary_Num => std_logic_vector(to_unsigned(r_Counter_ones, 4)),
+      i_Binary_Num => w_Counter_Ones,
       o_Segment_A  => w_Segment2_A,
       o_Segment_B  => w_Segment2_B,
       o_Segment_C  => w_Segment2_C,
@@ -115,7 +121,7 @@ begin
 
   TensPlace : entity work.Binary_To_7Segment
     port map (
-      i_Binary_Num => std_logic_vector(to_unsigned(r_Counter_tens, 4)),
+      i_Binary_Num => w_Counter_Tens,
       o_Segment_A  => w_Segment1_A,
       o_Segment_B  => w_Segment1_B,
       o_Segment_C  => w_Segment1_C,
