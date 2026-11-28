@@ -4,7 +4,9 @@ PIN_DEF = Go_Board_Pin_Constraints.pcf
 DEVICE = hx1k
 PACKAGE = vq100
 
-SRCS = Count_And_Toggle.vhd \
+SRCS = 	Count_And_Pulse.vhd \
+	Debounce_Filter.vhd \
+	Binary_to_7Segment.vhd \
 	fpga_playground.vhd
 
 all: upload
