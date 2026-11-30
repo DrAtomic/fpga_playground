@@ -19,7 +19,7 @@ architecture RTL of Count_And_Pulse is
   -- Create the signal to do the actual counting
   -- Subtract 1, since counter starts at 0
   signal r_Counter : natural range 0 to COUNT_LIMIT - 1;
-  signal r_Pulse : std_logic;
+  signal r_Pulse : std_logic := '0';
 
 begin
 

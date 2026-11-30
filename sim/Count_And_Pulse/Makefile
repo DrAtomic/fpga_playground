@@ -1,0 +1,14 @@
+PROJ = Count_And_Pulse
+
+SRCS = ../../src/$(PROJ).vhd \
+	$(PROJ)_TB.vhd
+
+all: test
+
+test:
+	ghdl -a --std=08 $(SRCS)
+	ghdl -e --std=08 $(PROJ)
+	ghdl -r --std=08 $(PROJ)_TB --wave=$(PROJ).ghw
+
+clean:
+	rm -rf *work* *.ghw

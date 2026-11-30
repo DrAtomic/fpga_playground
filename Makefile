@@ -4,11 +4,11 @@ PIN_DEF = Go_Board_Pin_Constraints.pcf
 DEVICE = hx1k
 PACKAGE = vq100
 
-SRCS = 	Count_And_Pulse.vhd \
-	Debounce_Filter.vhd \
-	Decimal_Counter.vhd \
-	Binary_to_7Segment.vhd \
-	fpga_playground.vhd
+SRCS = 	src/Count_And_Pulse.vhd \
+	src/Debounce_Filter.vhd \
+	src/Decimal_Counter.vhd \
+	src/Binary_to_7Segment.vhd \
+	src/fpga_playground.vhd
 
 all: upload
 synthesis: $(PROJ).json
