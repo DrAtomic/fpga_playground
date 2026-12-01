@@ -83,7 +83,7 @@ begin
       o_Pulse => w_Tick,
       i_Clk => i_Clk);
 
-  Decimal_Counter_Ones : entity work.Decimal_Counter
+  BCD_Counter_Ones : entity work.Cascade_Counter_4Bit
     generic map (
       COUNT_LIMIT => ONES_LIMIT)
     port map (
@@ -95,7 +95,7 @@ begin
       o_Rollover => w_Ones_Rollover,
       i_Clk => i_Clk);
 
-    Decimal_Counter_Tens : entity work.Decimal_Counter
+    BCD_Counter_Tens : entity work.Cascade_Counter_4Bit
     generic map (
       COUNT_LIMIT => TENS_LIMIT)
     port map (

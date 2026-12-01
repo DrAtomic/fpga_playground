@@ -6,7 +6,7 @@ library ieee;
 use ieee.std_logic_1164.all;
 use ieee.numeric_std.all;
 
-entity Decimal_Counter is
+entity Cascade_Counter_4Bit is
   generic (
     COUNT_LIMIT : positive range 1 to 16 := 10);
   port (
@@ -18,9 +18,9 @@ entity Decimal_Counter is
     o_Rollover : out std_logic;
 
     i_Clk    : in  std_logic);
-end Decimal_Counter;
+end Cascade_Counter_4Bit;
 
-architecture RTL of Decimal_Counter is
+architecture RTL of Cascade_Counter_4Bit is
 
   -- Create the signal to do the actual counting
   -- Subtract 1, since counter starts at 0
