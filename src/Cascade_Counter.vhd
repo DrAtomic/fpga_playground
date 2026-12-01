@@ -8,7 +8,7 @@ use ieee.numeric_std.all;
 
 entity Cascade_Counter_4Bit is
   generic (
-    COUNT_LIMIT : positive range 1 to 16 := 10);
+    COUNT_LIMIT : positive range 1 to 15 := 10);
   port (
     i_Reset  : in std_logic;
     i_Enable : in std_logic;
@@ -22,8 +22,6 @@ end Cascade_Counter_4Bit;
 
 architecture RTL of Cascade_Counter_4Bit is
 
-  -- Create the signal to do the actual counting
-  -- Subtract 1, since counter starts at 0
   signal r_Counter : natural range 0 to COUNT_LIMIT := 0;
 
 begin
