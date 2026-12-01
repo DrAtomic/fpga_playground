@@ -24,7 +24,7 @@ architecture RTL of Cascade_Counter_4Bit is
 
   -- Create the signal to do the actual counting
   -- Subtract 1, since counter starts at 0
-  signal r_Counter : natural range 0 to COUNT_LIMIT - 1 := 0;
+  signal r_Counter : natural range 0 to COUNT_LIMIT := 0;
 
 begin
 
@@ -36,7 +36,7 @@ begin
         r_Counter <= 0;
       elsif i_Enable = '1' then
         if i_Event = '1' then
-          if r_Counter = COUNT_LIMIT - 1 then
+          if r_Counter = COUNT_LIMIT then
             r_Counter <= 0;
           else
             r_Counter <= r_Counter + 1;
@@ -48,7 +48,7 @@ begin
 
   o_Counter <= std_logic_vector(to_unsigned(r_Counter, o_Counter'length));
 
-  o_Rollover <= '1' when r_Counter = COUNT_LIMIT - 1
+  o_Rollover <= '1' when r_Counter = COUNT_LIMIT
                        and i_Enable = '1'
                        and i_Event = '1'
                        and i_Reset = '0'

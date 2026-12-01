@@ -31,8 +31,8 @@ architecture RTL of fpga_playground is
 
   constant CLOCK_FREQ : integer := 25_000_000;
   constant DEBOUNCE_LIMIT : integer := CLOCK_FREQ / 100;
-  constant ONES_LIMIT : integer := 10;
-  constant TENS_LIMIT : integer := 6;
+  constant ONES_LIMIT : integer := 9;
+  constant TENS_LIMIT : integer := 5;
 
   signal w_Switch_1 : std_logic;
   signal r_Start : std_logic := '0';
