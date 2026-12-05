@@ -1,14 +1,14 @@
-PROJ = fpga_playground
+PROJ = Stop_Watch
 
-PIN_DEF = Go_Board_Pin_Constraints.pcf
+PIN_DEF = ../../Go_Board_Pin_Constraints.pcf
 DEVICE = hx1k
 PACKAGE = vq100
 
-SRCS = 	src/Count_And_Pulse.vhd \
-	src/Debounce_Filter.vhd \
-	src/Cascade_Counter.vhd \
-	src/Binary_to_7Segment.vhd \
-	src/fpga_playground.vhd
+SRCS = 	../../rtl/Count_And_Pulse.vhd \
+	../../rtl/Debounce_Filter.vhd \
+	../../rtl/Cascade_Counter.vhd \
+	../../rtl/Binary_to_7Segment.vhd \
+	../../rtl/Stop_Watch.vhd
 
 all: upload
 synthesis: $(PROJ).json

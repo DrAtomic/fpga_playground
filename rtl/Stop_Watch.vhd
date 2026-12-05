@@ -2,7 +2,7 @@ library ieee;
 use ieee.std_logic_1164.all;
 use ieee.numeric_std.all;
 
-entity fpga_playground is
+entity Stop_Watch is
   port (
 
     i_Switch_1 : in std_logic;
@@ -25,9 +25,9 @@ entity fpga_playground is
     o_Segment1_G : out std_logic;
 
     i_Clk   : in std_logic);
-end entity fpga_playground;
+end entity Stop_Watch;
 
-architecture RTL of fpga_playground is
+architecture RTL of Stop_Watch is
 
   constant CLOCK_FREQ : integer := 25_000_000;
   constant DEBOUNCE_LIMIT : integer := CLOCK_FREQ / 100;

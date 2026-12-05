@@ -1,6 +1,6 @@
 PROJ = Cascade_Counter
 
-SRCS = ../../src/$(PROJ).vhd \
+SRCS = ../../rtl/$(PROJ).vhd \
 	$(PROJ)_TB.vhd
 
 all: test
