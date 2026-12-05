@@ -81,16 +81,6 @@ make -j $JOBS
 make install
 popd
 
-if [ ! -d "verilator" ]; then
-    git clone --branch=v5.048 --depth 1 https://github.com/verilator/verilator.git
-fi
-pushd verilator
-autoconf
-./configure --prefix="$TOOLS_DIR"
-make -j $JOBS
-make install
-popd
-
 popd
 
 echo ""
